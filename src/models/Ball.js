@@ -14,6 +14,7 @@ const ballSchema = new mongoose.Schema(
     extraRuns: { type: Number, default: 0 },
     legal: { type: Boolean, default: true },
     commentary: { type: String, default: "" },
+    cycle: { type: Number, default: 1 },
   },
   { timestamps: true },
 );

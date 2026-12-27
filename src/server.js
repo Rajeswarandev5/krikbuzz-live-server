@@ -11,7 +11,7 @@ import { configureSockets } from "./sockets/matchSocket.js";
 import { ensureDemoMatch, startSimulator } from "./services/simulator.js";
 const app = express();
 const server = http.createServer(app);
-const allowed = (process.env.CLIENT_URL || "http://localhost:5173").split(",");
+const allowed = (process.env.CLIENT_URL || "http://localhost:5173").split(",").split(",").map((url) => url.trim());
 const io = new Server(server, {
   path: "/ws",
   cors: { origin: allowed, methods: ["GET", "POST"] },
